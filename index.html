@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huzaifa Himad | Power Electronics Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #050505;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --accent-1: #3b82f6;
+      --accent-2: #8b5cf6;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --font-body: 'Inter', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    /* Background Orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, rgba(0,0,0,0) 70%);
+      top: -10%;
+      left: -10%;
+    }
+
+    .orb-2 {
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(139,92,246,0.25) 0%, rgba(0,0,0,0) 70%);
+      bottom: -20%;
+      right: -10%;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(10%, 15%) scale(1.1); }
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(5, 5, 5, 0.6);
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-1);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #fff, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gradient-text-accent {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: var(--bg-color);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -10px rgba(255,255,255,0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      color: var(--accent-1);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    /* Cards */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.15);
+      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.5);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Research Section */
+    .paper-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .paper-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .paper-authors {
+      font-size: 0.95rem;
+      color: var(--accent-2);
+      margin-bottom: 24px;
+    }
+
+    .paper-abstract {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .link-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .link-with-icon svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s;
+    }
+
+    .link-with-icon:hover {
+      color: var(--accent-1);
+    }
+
+    .link-with-icon:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* Achievements Grid */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .achievement-card {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .achievement-year {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.1);
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      line-height: 1;
+    }
+
+    .achievement-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      padding-right: 40px;
+    }
+
+    .achievement-org {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .achievement-org::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: var(--accent-1);
+      border-radius: 50%;
+    }
+
+    /* Project Section */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .project-features {
+      list-style: none;
+      margin-top: 24px;
+    }
+
+    .project-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .project-features li svg {
+      flex-shrink: 0;
+      color: var(--accent-1);
+      margin-top: 4px;
+    }
+
+    .project-visual {
+      aspect-ratio: 1;
+      background: radial-gradient(circle at center, rgba(59,130,246,0.1) 0%, rgba(0,0,0,0) 70%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Minimal CSS Art for Smart City */
+    .city-art {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .road {
+      position: absolute;
+      top: 50%;
+      left: -10%;
+      width: 120%;
+      height: 80px;
+      background: rgba(255,255,255,0.03);
+      transform: translateY(-50%) rotate(-15deg);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .road-lines {
+      width: 200%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0, rgba(255,255,255,0.2) 20px, transparent 20px, transparent 40px);
+      animation: moveRoad 3s linear infinite;
+    }
+
+    .wpt-coil {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border: 2px dashed rgba(59,130,246,0.5);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulseCoil 2s ease-out infinite;
+    }
+    
+    .wpt-coil::after {
+      content: '⚡';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 10px rgba(59,130,246,0.8));
+    }
+
+    @keyframes moveRoad {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50px); }
+    }
+
+    @keyframes pulseCoil {
+      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+      100% { box-shadow: 0 0 0 30px rgba(59,130,246,0); }
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .contact-text {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.3s ease;
+    }
+
+    .contact-link-item:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      transform: translateX(5px);
+    }
+
+    .contact-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 5%;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+    
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2.5rem; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Ambient Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-dot"></div>
+      Huzaifa Himad
+    </a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#project">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="reveal">
+        <div class="badge">18-Year-Old Researcher</div>
+        <h1 class="hero-title">
+          <span class="gradient-text">Advancing</span><br>
+          <span class="gradient-text-accent">Power Electronics</span><br>
+          <span class="gradient-text">for the Future.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Published researcher from Pakistan focusing on solid-state transformer architectures and wireless power transfer for extreme fast EV charging. No lab. No funding. Just relentless work.
+        </p>
+        <div class="cta-group">
+          <a href="https://doi.org/10.5281/zenodo.19549898" target="_blank" class="btn btn-primary">Read Latest Publication</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research" class="container">
+    <div class="section-header reveal">
+      <span class="section-label">01 // Publications</span>
+      <h2 class="section-title">Published Research</h2>
+    </div>
+
+    <div class="glass-card reveal">
+      <div class="paper-meta">
+        <span>Spectrum of Engineering Sciences</span>
+        <span>•</span>
+        <span>Vol. 4, No. 4</span>
+        <span>•</span>
+        <span>April 2026</span>
+      </div>
+      <h3 class="paper-title">Solid-State Transformers and Wireless Power Transfer Architectures for Extreme Fast Charging of Electric Vehicles</h3>
+      <div class="paper-authors">Huzaifa Himad, Moiz Jillani, Umair Bhatti</div>
+      <p class="paper-abstract">
+        A simulation-based study proposing an integrated architecture combining solid-state transformers and wireless power transfer for extreme fast charging of electric vehicles. The research addresses critical barriers in next-generation EV infrastructure, focusing heavily on efficiency enhancement, leakage reduction, and magnetic coupling optimization.
+      </p>
+      <div class="tags">
+        <span class="tag">SST Architecture</span>
+        <span class="tag">Wireless Power Transfer</span>
+        <span class="tag">EV Fast Charging</span>
+        <span class="tag">Power Electronics</span>
+        <span class="tag">MATLAB Simulation</span>
+      </div>
+      <a href="https://doi.org/10.5281/zenodo.19549898" target="_blank" class="link-with-icon">
+        Access Full Paper
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section id="achievements" class="container">
+    <div class="section-header reveal">
+      <span class="section-label">02 // Milestones</span>
+      <h2 class="section-title">Honors & Awards</h2>
+    </div>
+
+    <div class="achievements-grid">
+      <div class="glass-card achievement-card reveal">
+        <span class="achievement-year">25</span>
+        <h3 class="achievement-title">1st Position — Science Exhibition</h3>
+        <span class="achievement-org">TABS College of Science</span>
+      </div>
+      
+      <div class="glass-card achievement-card reveal" style="transition-delay: 100ms;">
+        <span class="achievement-year">26</span>
+        <h3 class="achievement-title">Semi-Finalist — Chemistry Competition</h3>
+        <span class="achievement-org">IChC International</span>
+      </div>
+
+      <div class="glass-card achievement-card reveal" style="transition-delay: 200ms;">
+        <span class="achievement-year">25</span>
+        <h3 class="achievement-title">Galactic Problem Solver</h3>
+        <span class="achievement-org">NASA Space Apps Challenge</span>
+      </div>
+
+      <div class="glass-card achievement-card reveal">
+        <span class="achievement-year">25</span>
+        <h3 class="achievement-title">Ambassador — Policy Research Initiative</h3>
+        <span class="achievement-org">PRIZE Pakistan</span>
+      </div>
+
+      <div class="glass-card achievement-card reveal" style="transition-delay: 100ms;">
+        <span class="achievement-year">26</span>
+        <h3 class="achievement-title">Participant — YECC</h3>
+        <span class="achievement-org">TIME Institute</span>
+      </div>
+
+      <div class="glass-card achievement-card reveal" style="transition-delay: 200ms;">
+        <span class="achievement-year">26</span>
+        <h3 class="achievement-title">Participant — Astronomy & Astrophysics</h3>
+        <span class="achievement-org">IAAC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Project Section -->
+  <section id="project" class="container">
+    <div class="section-header reveal">
+      <span class="section-label">03 // Featured Work</span>
+      <h2 class="section-title">Smart City Energy Model</h2>
+    </div>
+
+    <div class="project-grid">
+      <div class="reveal">
+        <div class="badge" style="margin-bottom: 16px;">1st Place Winner</div>
+        <h3 class="paper-title">Green Energy Fusion Smart City</h3>
+        <p class="paper-abstract">
+          A closed-loop smart city model powered entirely by renewable energy sources with zero dependency on external grid supply. The system features dynamic wireless EV charging coils embedded under road surfaces to power vehicles in motion.
+        </p>
+        <ul class="project-features">
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Spiral wind turbines activated by passing vehicle airflow
+          </li>
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Piezoelectric tiles converting foot pressure to electricity
+          </li>
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Integrated solar panels across all building surfaces
+          </li>
+          <li>
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            Wireless EV road charging coils beneath road surface
+          </li>
+        </ul>
+      </div>
+
+      <div class="project-visual reveal">
+        <div class="city-art">
+          <div class="road">
+            <div class="road-lines"></div>
+            <div class="wpt-coil"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <div class="section-header reveal">
+      <span class="section-label">04 // Connect</span>
+      <h2 class="section-title">Let's Collaborate</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="contact-text">
+          Open to research collaborations, mentorship, and scholarship opportunities in Electrical Engineering. Currently planning to pursue a Bachelor's in EE abroad. I'm always keen to learn from and work with experienced researchers in power electronics and sustainable energy systems.
+        </p>
+      </div>
+
+      <div class="contact-links reveal">
+        <a href="mailto:huzaifahimadksa@gmail.com" class="contact-link-item">
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">huzaifahimadksa@gmail.com</div>
+          </div>
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/huzaifa-himad-46bb75389" target="_blank" class="contact-link-item">
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value">Huzaifa Himad</div>
+          </div>
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+
+        <div class="contact-link-item" style="cursor: default;">
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Hyderabad, Sindh, Pakistan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Huzaifa Himad. All rights reserved.</div>
+    <div>TABS College of Science · Pakistan</div>
+  </footer>
+
+  <script>
+    // Reveal Animations on Scroll
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal(); // Trigger on load
+  </script>
+</body>
+</html>
